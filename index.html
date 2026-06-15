@@ -18,15 +18,36 @@
         <h1 id="panelTitle">Admin Panel</h1>
         <p class="subtitle">Authentication required</p>
 
+        <div class="scan-box" aria-hidden="true">
+          <div class="fingerprint">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
         <form class="login-form" id="loginForm">
           <label for="username">Username</label>
           <input id="username" name="username" type="text" autocomplete="username" />
 
           <label for="password">Password</label>
           <input id="password" name="password" type="password" autocomplete="current-password" />
+          <p class="caps-warning" id="capsWarning" hidden>CAPS LOCK IS ON</p>
+
+          <div class="strength" aria-label="Password strength">
+            <div class="strength-track">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <p id="strengthText">Strength: empty</p>
+          </div>
 
           <button id="loginButton" type="submit">Login</button>
         </form>
+
+        <div class="security-feed">
+          <p>Detected IP: <span id="ipAddress">0.0.0.0</span></p>
+          <p>Scan status: <span id="scanStatus">Idle</span></p>
+        </div>
 
         <p class="attempts" id="attempts">Attempts remaining: 3</p>
         <p class="result" id="result" role="status" aria-live="polite">Waiting for credentials...</p>
