@@ -4,7 +4,12 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: "Courier New", Consolas, monospace;
+  color: #9cffb1;
+  background:
+    linear-gradient(rgba(156, 255, 177, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at top, #102915 0, #030804 44%, #000000 100%);
+  background-size: 100% 4px, cover;
 }
 
 .login-shell {
@@ -17,8 +22,24 @@ body {
 .login-panel {
   width: min(100%, 420px);
   padding: 28px;
-  border: 1px solid #cccccc;
+  border: 1px solid rgba(88, 255, 128, 0.55);
   border-radius: 8px;
+  background: rgba(0, 12, 3, 0.92);
+  box-shadow: 0 0 28px rgba(58, 255, 105, 0.18);
+}
+
+.terminal-bar {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.terminal-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #19ff66;
+  box-shadow: 0 0 10px rgba(25, 255, 102, 0.72);
 }
 
 .eyebrow,
@@ -28,6 +49,21 @@ body {
 
 h1 {
   margin: 8px 0;
+  color: #d8ffe0;
+  font-size: 2.4rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: #55ff7e;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  color: #7fdc96;
 }
 
 .login-form {
@@ -49,8 +85,16 @@ button {
 }
 
 input {
-  border: 1px solid #bbbbbb;
+  border: 1px solid rgba(88, 255, 128, 0.52);
   padding: 10px 12px;
+  color: #d8ffe0;
+  background: #020602;
+  outline: 0;
+}
+
+input:focus {
+  border-color: #ccff45;
+  box-shadow: 0 0 0 3px rgba(204, 255, 69, 0.14);
 }
 
 button {
@@ -58,6 +102,16 @@ button {
   border: 0;
   cursor: pointer;
   font-weight: 700;
+  color: #001605;
+  background: #39ff6f;
+  text-transform: uppercase;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+button:hover {
+  background: #ccff45;
+  box-shadow: 0 0 18px rgba(57, 255, 111, 0.35);
+  transform: translateY(-1px);
 }
 
 .result {
@@ -67,9 +121,19 @@ button {
 }
 
 .result.success {
-  color: #178a3a;
+  color: #39ff6f;
 }
 
 .result.error {
-  color: #c92a2a;
+  color: #ff4d5f;
+}
+
+@media (max-width: 480px) {
+  .login-panel {
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
 }
