@@ -12,6 +12,18 @@
         <p class="eyebrow">Secure Terminal</p>
         <h1 id="panelTitle">Admin Panel</h1>
         <p class="subtitle">Authentication required</p>
+
+        <form class="login-form" id="loginForm">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" />
+
+          <button id="loginButton" type="submit">Login</button>
+        </form>
+
+        <p class="result" id="result" role="status" aria-live="polite">Waiting for credentials...</p>
       </section>
     </main>
 
