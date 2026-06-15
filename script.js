@@ -7,6 +7,11 @@ const result = document.getElementById("result");
 
 const maxAttempts = 3;
 let failedAttempts = 0;
+const securityMessages = [
+  "BIOMETRIC FAILED",
+  "FIREWALL ACTIVE",
+  "IP TRACKED",
+];
 
 loginForm.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -25,8 +30,9 @@ loginForm.addEventListener("submit", function (event) {
     updateAttempts();
   } else {
     failedAttempts++;
+    const randomMessage = getRandomSecurityMessage();
     result.className = "result error";
-    result.textContent = "ACCESS DENIED";
+    result.textContent = `ACCESS DENIED: ${randomMessage}`;
     updateAttempts();
 
     if (failedAttempts >= maxAttempts) {
@@ -41,4 +47,9 @@ loginForm.addEventListener("submit", function (event) {
 function updateAttempts() {
   const remainingAttempts = maxAttempts - failedAttempts;
   attemptsText.textContent = `Attempts remaining: ${remainingAttempts}`;
+}
+
+function getRandomSecurityMessage() {
+  const randomIndex = Math.floor(Math.random() * securityMessages.length);
+  return securityMessages[randomIndex];
 }
