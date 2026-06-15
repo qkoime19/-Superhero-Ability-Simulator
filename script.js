@@ -10,8 +10,10 @@ loginForm.addEventListener("submit", function (event) {
   const password = passwordInput.value;
 
   if (username === "admin" && password === "1234") {
+    result.className = "result success";
     result.textContent = "ACCESS GRANTED";
   } else {
+    result.className = "result error";
     result.textContent = "ACCESS DENIED";
   }
 });
